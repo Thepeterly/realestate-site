@@ -12,7 +12,7 @@
 <p class="ribbon">Demo website. Harbourline Homes, its listings and prices are made up.</p>
 <header class="nav">
   <a class="logo" href="#top">Harbourline Homes</a>
-  <nav><a href="#homes">Homes</a><a href="#map">Areas</a><a href="#costs">Costs</a><a href="#value">Sell</a></nav>
+  <nav><a href="#homes">Buy</a><a href="#value">Sell</a><a href="#hoods">Neighbourhoods</a><a href="#costs">Costs</a><a href="#team">Agents</a></nav>
   <button class="btn" data-saved>Saved (0)</button>
 </header>
 
@@ -21,15 +21,17 @@
   <div class="heroText">
     <h1>Find a home you can afford every month</h1>
     <p>Tell us your deposit once. Every home below shows what it would cost you each month.</p>
+    <form id="find" class="find" role="search"><input name="q" placeholder="Search a neighbourhood, street or home type" aria-label="Search homes"><button class="btn primary">Search</button><a class="btn" href="#value">Sell my home</a></form>
     <form id="money" class="moneybar">
       <label>Deposit <input name="deposit" type="number" min="0" step="1000" value="80000"></label>
       <label>Interest rate % <input name="rate" type="number" min="0" max="20" step="0.1" value="6.2"></label>
       <label>Years <select name="years"><option>15</option><option>20</option><option>25</option><option selected>30</option></select></label>
-      <a class="btn primary" href="#homes">Show homes</a>
+      
     </form>
   </div>
 </section>
 
+<div id="page" hidden></div>
 <main>
   <section id="homes">
     <h2>Homes for sale</h2>
@@ -42,6 +44,8 @@
     <p id="count" class="muted" aria-live="polite"></p>
     <div id="grid" class="grid"></div>
   </section>
+
+  <section id="hoods"><h2>Find your neighbourhood</h2><p>Choose the life first, then the house.</p><div id="hoodCards" class="hoods"></div></section>
 
   <section id="map" class="two">
     <div><h2>Areas at a glance</h2><p>Dots are homes that match your search. Select one to open it.</p><ul id="areas" class="areas"></ul></div>
@@ -66,6 +70,7 @@
       <p id="estimate" class="wide" aria-live="polite"></p>
     </form>
   </section>
+  <section id="team"><h2>Talk to a local agent</h2><div id="agents" class="agents"></div></section>
 </main>
 
 <footer>Harbourline Homes is a demo. Photos from Unsplash. Figures are estimates for illustration, not financial advice.</footer>
@@ -73,5 +78,6 @@
 <dialog id="modal"></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
+<script src="pages.js"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 const img = (id, w = 800) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&fit=crop`;
 // ids match the homes in the KeyTrack CRM demo so enquiries land on the right record.
 const HOMES = [
-  { id: 1, name: '14 Harbour View', area: 'Waterfront', price: 425000, beds: 2, baths: 2, sqft: 1080, mins: 10, x: 150, y: 230, photo: '1512917774080-9991f1c4c750', fees: 220, about: 'A bright apartment with a private terrace, a short walk from the marina.' },
-  { id: 2, name: '8 Maple Court', area: 'Oakridge', price: 610000, beds: 4, baths: 3, sqft: 2450, mins: 25, x: 420, y: 120, photo: '1570129477492-45c003edd2be', fees: 40, about: 'A family house with a wraparound porch and a large lawn on a quiet court.' },
-  { id: 3, name: '22 King Street Loft', area: 'Old Town', price: 355000, beds: 1, baths: 1, sqft: 860, mins: 5, x: 280, y: 190, photo: '1522708323590-d24dbb6b0267', fees: 180, about: 'An open loft with tall windows above the cafés of Old Town.' },
-  { id: 4, name: 'Willow Farm', area: 'North Fields', price: 940000, beds: 5, baths: 4, sqft: 3900, mins: 45, x: 300, y: 50, photo: '1564013799919-ab600027ffc6', fees: 0, about: 'A country home with a pool, gardens and room for a home office.' },
-  { id: 5, name: '3 Orchard Lane', area: 'Oakridge', price: 515000, beds: 3, baths: 2, sqft: 1720, mins: 20, x: 465, y: 165, photo: '1600566753190-17f0baa2a6c3', fees: 60, about: 'A newly built townhouse with timber cladding and a sheltered courtyard.' },
-  { id: 6, name: '41 Beacon Road', area: 'Waterfront', price: 780000, beds: 3, baths: 3, sqft: 1990, mins: 15, x: 105, y: 285, photo: '1600596542815-ffad4c1539a9', fees: 410, about: 'A penthouse-style home with a pool deck and open water views.' },
+  { id: 1, type: 'Apartment', name: '14 Harbour View', area: 'Waterfront', price: 425000, beds: 2, baths: 2, sqft: 1080, mins: 10, x: 150, y: 230, photo: '1512917774080-9991f1c4c750', fees: 220, about: 'A bright apartment with a private terrace, a short walk from the marina.' },
+  { id: 2, type: 'Family house', name: '8 Maple Court', area: 'Oakridge', price: 610000, beds: 4, baths: 3, sqft: 2450, mins: 25, x: 420, y: 120, photo: '1570129477492-45c003edd2be', fees: 40, about: 'A family house with a wraparound porch and a large lawn on a quiet court.' },
+  { id: 3, type: 'Loft', name: '22 King Street Loft', area: 'Old Town', price: 355000, beds: 1, baths: 1, sqft: 860, mins: 5, x: 280, y: 190, photo: '1522708323590-d24dbb6b0267', fees: 180, about: 'An open loft with tall windows above the cafés of Old Town.' },
+  { id: 4, type: 'Country home', name: 'Willow Farm', area: 'North Fields', price: 940000, beds: 5, baths: 4, sqft: 3900, mins: 45, x: 300, y: 50, photo: '1564013799919-ab600027ffc6', fees: 0, about: 'A country home with a pool, gardens and room for a home office.' },
+  { id: 5, type: 'Townhouse', name: '3 Orchard Lane', area: 'Oakridge', price: 515000, beds: 3, baths: 2, sqft: 1720, mins: 20, x: 465, y: 165, photo: '1600566753190-17f0baa2a6c3', fees: 60, about: 'A newly built townhouse with timber cladding and a sheltered courtyard.' },
+  { id: 6, type: 'Penthouse', name: '41 Beacon Road', area: 'Waterfront', price: 780000, beds: 3, baths: 3, sqft: 1990, mins: 15, x: 105, y: 285, photo: '1600596542815-ffad4c1539a9', fees: 410, about: 'A penthouse-style home with a pool deck and open water views.' },
 ];
 const RATE_PER_SQFT = { Waterfront: 390, Oakridge: 270, 'Old Town': 405, 'North Fields': 240 };
 const $ = s => document.querySelector(s);
@@ -30,7 +30,8 @@ function costs(h) {
 }
 function filtered() {
   const f = $('#filters').elements;
-  return HOMES.filter(h => costs(h).total <= f.max.value && h.mins <= f.commute.value && h.beds >= f.beds.value)
+  const q = $('#find').elements.q.value.trim().toLowerCase();
+  return HOMES.filter(h => `${h.name} ${h.area} ${h.type}`.toLowerCase().includes(q) && costs(h).total <= f.max.value && h.mins <= f.commute.value && h.beds >= f.beds.value)
     .sort((a, b) => f.sort.value === 'high' ? b.price - a.price : f.sort.value === 'near' ? a.mins - b.mins : costs(a).total - costs(b).total);
 }
 const card = h => `<article class="card"><img src="${img(h.photo)}" alt="${h.name}" loading="lazy" data-open="${h.id}">
@@ -73,12 +74,6 @@ function modal(html) { const m = $('#modal'); m.innerHTML = `<button class="btn 
 // Leaves the enquiry where the CRM demo picks it up (works when both are on the same website address).
 function sendToCrm(lead) { store.set('keytrack-inbox', [...store.get('keytrack-inbox', []), { ...lead, at: Date.now() }]); }
 
-function openHome(id) {
-  const h = home(id), c = costs(h), min = new Date(Date.now() + 864e5).toLocaleDateString('en-CA');
-  modal(`<h2>${h.name}</h2><img src="${img(h.photo, 1200)}" alt="${h.name}"><p>${h.about}</p>
-    <p><span class="monthly">${money(c.total)} a month</span> · ${money(h.price)} · ${h.beds} bed · ${h.sqft.toLocaleString('en-US')} sq ft</p>
-    <h3>Book a viewing</h3><form class="fields" data-book="${h.id}"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Day<input name="day" type="date" min="${min}" value="${min}" required></label><label>Time<select name="time"><option>10:00</option><option>12:00</option><option>15:00</option><option>17:30</option></select></label><button class="btn primary wide">Request viewing</button></form>`);
-}
 function table(ids, title) {
   const list = ids.map(home);
   if (!list.length) return modal(`<h2>${title}</h2><p>Nothing here yet. Select Save on a home you like.</p>`);
@@ -89,7 +84,7 @@ function table(ids, title) {
 document.addEventListener('click', e => {
   const hit = s => e.target.closest(s);
   let el;
-  if ((el = hit('[data-open]'))) { e.preventDefault(); openHome(el.dataset.open); }
+  if ((el = hit('[data-open]'))) { e.preventDefault(); $('#modal').close(); location.hash = 'home/' + el.dataset.open; }
   else if (hit('[data-close]')) $('#modal').close();
   else if ((el = hit('[data-save]'))) { const id = Number(el.dataset.save); saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved, id]; store.set('harbourline-saved', saved); render(); }
   else if ((el = hit('[data-compare]'))) { const id = Number(el.dataset.compare); if (compare.has(id)) compare.delete(id); else if (compare.size < 3) compare.add(id); else toast('Compare up to 3 homes. Remove one first.'); render(); }
