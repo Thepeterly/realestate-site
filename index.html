@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbourline Homes · Homes for sale (demo site)</title>
+<meta name="description" content="Demo real estate website: search homes by monthly cost and commute, compare, value your home and book viewings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="ribbon">Demo website. Harbourline Homes, its listings and prices are made up.</p>
+<header class="nav">
+  <a class="logo" href="#top">Harbourline Homes</a>
+  <nav><a href="#homes">Homes</a><a href="#map">Areas</a><a href="#costs">Costs</a><a href="#value">Sell</a></nav>
+  <button class="btn" data-saved>Saved (0)</button>
+</header>
+
+<section class="hero" id="top">
+  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=75&fit=crop" alt="Modern house with lit windows at dusk">
+  <div class="heroText">
+    <h1>Find a home you can afford every month</h1>
+    <p>Tell us your deposit once. Every home below shows what it would cost you each month.</p>
+    <form id="money" class="moneybar">
+      <label>Deposit <input name="deposit" type="number" min="0" step="1000" value="80000"></label>
+      <label>Interest rate % <input name="rate" type="number" min="0" max="20" step="0.1" value="6.2"></label>
+      <label>Years <select name="years"><option>15</option><option>20</option><option>25</option><option selected>30</option></select></label>
+      <a class="btn primary" href="#homes">Show homes</a>
+    </form>
+  </div>
+</section>
+
+<main>
+  <section id="homes">
+    <h2>Homes for sale</h2>
+    <form id="filters" class="filters">
+      <label>Most per month <output id="maxOut"></output><input name="max" type="range" min="1500" max="6500" step="100" value="6500"></label>
+      <label>Minutes to city centre <output id="commuteOut"></output><input name="commute" type="range" min="5" max="45" step="5" value="45"></label>
+      <label>Bedrooms <select name="beds"><option value="0">Any</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="4">4 or more</option></select></label>
+      <label>Sort <select name="sort"><option value="low">Lowest monthly cost</option><option value="high">Highest price</option><option value="near">Closest to centre</option></select></label>
+    </form>
+    <p id="count" class="muted" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="map" class="two">
+    <div><h2>Areas at a glance</h2><p>Dots are homes that match your search. Select one to open it.</p><ul id="areas" class="areas"></ul></div>
+    <div id="mapBox"></div>
+  </section>
+
+  <section id="costs" class="two">
+    <div><h2>What it really costs</h2><p>The mortgage is only part of it. Pick a home to see the full monthly picture and the cash needed on day one.</p><label>Home <select id="costHome"></select></label></div>
+    <div id="costOut" class="box"></div>
+  </section>
+
+  <section id="value" class="two">
+    <div><h2>What is your home worth?</h2><p>A rough range in seconds. We confirm it with a visit.</p></div>
+    <form id="valuation" class="box fields">
+      <label>Area <select name="area"></select></label>
+      <label>Size in square feet <input name="sqft" type="number" min="300" max="10000" value="1500" required></label>
+      <label>Bedrooms <input name="beds" type="number" min="1" max="10" value="3" required></label>
+      <label>Condition <select name="condition"><option value="1.08">Recently renovated</option><option value="1" selected>Good</option><option value="0.9">Needs work</option></select></label>
+      <label>Your name <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <button class="btn primary wide">Show my estimate</button>
+      <p id="estimate" class="wide" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>Harbourline Homes is a demo. Photos from Unsplash. Figures are estimates for illustration, not financial advice.</footer>
+<div id="tray" hidden></div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
